@@ -4,7 +4,7 @@ Jogo de navegador: em cada rodada, descubra qual comida do cardápio faz mais ma
 
 São 155 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defesa própria e os números que a condenam ou absolvem. Funciona no PC e no celular, sem instalar nada e sem enviar dados: o placar fica guardado só no aparelho de quem joga.
 
-É um jogo de humor. Não há partido, parlamentar nem marca nele, e não é orientação de saúde.
+É um jogo de humor. Não há partido, parlamentar nem marca nas cartas, e não é orientação de saúde.
 
 ## Como jogar
 
@@ -18,7 +18,7 @@ São 155 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defes
 
 O **modo fácil** mostra só a comida, sem peso, porção nem etiqueta de refeição. A nota é a mesma, mas só se enfrentam comidas com diferença grande, em que a certa é pior no mesmo peso, na porção e no prato inteiro, e já tem fama de pior. Essa fama (campo `fama`, de 0 a 4) é o senso comum anotado por nós e não entra em nenhuma nota.
 
-A **sessão normal** sorteia um cardápio e uma culpada entre 12 possíveis: as piores do jogo, menos a carne-seca, que pesa quase só pelo sal e não deixa montar uma escada de suspeitas até ela. A **sessão extraordinária** é mais longa, e a culpada é uma das duas piores do jogo.
+A **sessão normal** sorteia um cardápio e uma culpada entre 12 possíveis: as piores do jogo, menos o wafer e a carne-seca, que pesam muito mais numa conta que na outra e não deixam montar uma escada de suspeitas até eles. A **sessão extraordinária** é mais longa, e a culpada é uma das duas piores do jogo.
 
 ## O que é "fazer mal" aqui
 
@@ -45,23 +45,27 @@ Por que assim:
 
 A ideia de descontar o que alimenta vem do índice Nutrient Rich Foods. Os pesos são uma escolha deste jogo, não um índice oficial.
 
-**Regra de cada rodada:** a comida certa é pior que todas as outras da mesa **nas duas contas**, e tem pelo menos 4 pontos a mais. Se uma perde no peso e a outra na porção, elas não se enfrentam. Na primeira rodada, a distância mínima é de 28 pontos.
+**Regra de cada rodada:** a comida certa é pior que todas as outras da mesa **nas duas contas**, e tem pelo menos 3,5 pontos a mais. Se uma perde no peso e a outra na porção, elas não se enfrentam. Na primeira rodada, a distância mínima é de 25 pontos.
 
 Limites da conta:
 
 - não mede álcool (por isso não há bebida alcoólica), grau de processamento, aditivos nem frequência de consumo;
-- receita de casa varia, e tabela é média;
+- receita de casa varia, tabela é média, e entre duas marcas o rótulo também muda;
 - em refrigerante, mel, rapadura, suco, caldo de cana, gelatina e quindim, todo o carboidrato conta como açúcar livre;
 - no açaí com xarope, na paçoca e no pé de moleque, o açúcar adicionado é estimado pela diferença para a versão sem açúcar (a polpa pura e o amendoim);
 - no pudim, o açúcar adicionado é estimado em 79% do carboidrato, a proporção que o IBGE dá ao leite condensado;
-- a mousse de maracujá não está nas tabelas: calorias, proteína, gordura saturada, sódio e açúcar são a média de dois rótulos, e o resto vem da mousse de uva da TBCA.
+- no pavê, o açúcar adicionado é estimado em 68% do carboidrato, a proporção que o IBGE dá ao pavê dele;
+- a mousse de maracujá não está nas tabelas: calorias, proteína, gordura saturada, sódio e açúcar são a média de dois rótulos, e o resto vem da mousse de uva da TBCA;
+- a vitamina A do dendê no acarajé frito não está medida em nenhuma das três tabelas e entra como zero.
 
 ## Fontes dos números
 
 - **TACO**, Tabela Brasileira de Composição de Alimentos, 4ª edição revisada e ampliada. NEPA/Unicamp, 2011.
 - **IBGE**, Pesquisa de Orçamentos Familiares 2008-2009: Tabelas de Composição Nutricional dos Alimentos Consumidos no Brasil, e Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil. Rio de Janeiro, 2011.
-- **TBCA**, Tabela Brasileira de Composição de Alimentos. USP/FoRC. Usada em 30 comidas: almôndega, bisteca de porco, bolo de cenoura com chocolate, bolo de fubá, cachorro-quente, canja de galinha, canjica doce, cappuccino, carne moída refogada, churros, croissant, empada de frango, enroladinho de salsicha, escondidinho de carne, esfirra de carne, gelatina, lasanha à bolonhesa, macarrão à bolonhesa, moqueca baiana, mousse de maracujá, pão de queijo, pavê, pipoca salgada, pudim de leite, purê de batata, sonho, suco de uva de caixinha, torta de limão, vitamina de banana e yakisoba. No cachorro-quente, no croissant e no pavê, o açúcar adicionado é o do IBGE, porque a TBCA não informa.
-- **Porções**: Tabela de Medidas Referidas do IBGE; Medidas Caseiras da Faculdade de Nutrição da UFG (coxinha, quibe grande, pão de queijo grande e lasanha); Anexo V da IN 75/2020 (panetone). São estimativas deste jogo o pastel de feira (100 g), as porções de batata frita e de mandioca frita (100 g cada), o pacotinho de batata chips (40 g), a esfirra e o sonho (80 g cada), o prato de yakisoba (250 g), a porção de escondidinho (200 g), o filé de salmão (120 g), a bisteca (100 g), a caixinha de suco (200 ml), a xícara de cappuccino (200 ml) e o algodão-doce (20 g).
+- **TBCA**, Tabela Brasileira de Composição de Alimentos. USP/FoRC. Usada em 33 comidas: almôndega, bisteca de porco, bolo de cenoura com chocolate, bolo de fubá, cachorro-quente, canja de galinha, canjica doce, cappuccino, carne moída refogada, churros, croissant, empada de frango, enroladinho de salsicha, escondidinho de carne, esfirra de carne, gelatina, jiló, lasanha à bolonhesa, macarrão à bolonhesa, misto-quente, moqueca baiana, mousse de maracujá, pão de queijo, pavê, pipoca salgada, pudim de leite, purê de batata, quiabo, sonho, suco de uva de caixinha, torta de limão, vitamina de banana e yakisoba. No cachorro-quente, no croissant e no misto-quente, o açúcar adicionado é o do IBGE, porque a TBCA não informa. Ela também dá a gordura saturada da cocada e a vitamina A ou a fibra que a TACO não mediu em outras comidas.
+- **Rótulos**, lidos em 29/12/2026 no Open Food Facts e em loja on-line, para comida de pacote em que a tabela estava longe do que se vende hoje: macarrão instantâneo (Nissin Lámen), refrigerante (Coca-Cola), energético (Red Bull), panetone (Bauducco), biscoito recheado (Passatempo, Trakinas e Bono), wafer (Bauducco), bolo de chocolate (Bauducco, Pullman e Panco), sorvete (Kibon e Nestlé), cream cracker (Vitarella e Marilan), mousse (Matrika Comidas e Sabor e Delícias), o açúcar da goiabada (Predilecta e Pinduca), a gordura saturada do doce de leite (Aviação e Italac), o sódio do queijo minas (Qualitá, Quatá e Polenghi) e a fibra do quibe (Sadia e Dozza). Com mais de um rótulo, vale a média. As marcas estão aqui só para a conta poder ser refeita.
+- **Pequi**: a proporção de gordura saturada é a do óleo da polpa em Quadros e outros, *Brazilian Journal of Biology*, 2025. https://doi.org/10.1590/1519-6984.299903
+- **Porções**: Tabela de Medidas Referidas do IBGE; rótulos (o pacote de macarrão instantâneo, com 85 g, e a bola de sorvete, com 60 g); Medidas Caseiras da Faculdade de Nutrição da UFG (coxinha, quibe grande, pão de queijo grande e lasanha); Anexo V da IN 75/2020 (panetone). São estimativas deste jogo o pastel de feira (100 g), as porções de batata frita e de mandioca frita (100 g cada), o pacotinho de batata chips (40 g), a esfirra e o sonho (80 g cada), o prato de yakisoba (250 g), a porção de escondidinho (200 g), o filé de salmão (120 g), a bisteca (100 g), a caixinha de suco (200 ml), a xícara de cappuccino (200 ml) e o algodão-doce (20 g).
 - **Refeição e lanche**: Programa de Alimentação do Trabalhador, Portaria Interministerial 5/1999, com as mudanças posteriores.
 - **Índice**: Fulgoni VL, Keast DR, Drewnowski A. *Development and validation of the nutrient-rich foods index.* The Journal of Nutrition, 2009. https://doi.org/10.3945/jn.108.101360
 

@@ -7,15 +7,15 @@
     erro: 1,            // fatias por erro
     insistir: 2,        // fatias quando o erro é marcar de novo a suspeita antiga
     garcom: 4,          // acertos seguidos para o garçom recolher uma fatia
-    margem: 4,          // distância mínima, na nota, entre a pior e as outras no fim da partida
-    folga: 28           // a mesma distância na primeira rodada: contraste que todo mundo vê
+    margem: 3.5,        // distância mínima, na nota, entre a pior e as outras no fim da partida
+    folga: 25           // a mesma distância na primeira rodada: contraste que todo mundo vê
   };
 
   // troca: distância entre a suspeita nova e a antiga no começo (no fim, vale a margem)
   const MODOS = {
-    normal: { nome: 'Sessão normal', topo: 12, inicio: [26, 58], minimo: 13, varia: 4, trocas: [5, 5], troca: 4, espera: 4 },
-    facil: { nome: 'Modo fácil', topo: 9, inicio: [20, 58], minimo: 13, varia: 3, trocas: [5, 5], margem: 15, folga: 22, margemTroca: 6, troca: 6, espera: 4, fama: 3 },
-    completa: { nome: 'Sessão extraordinária', topo: 2, inicio: [26, 50], minimo: 20, varia: 4, trocas: [6, 7], troca: 8, espera: 4, volta: 6 }
+    normal: { nome: 'Sessão normal', topo: 12, inicio: [24, 52], minimo: 13, varia: 4, trocas: [5, 5], troca: 3.5, espera: 4 },
+    facil: { nome: 'Modo fácil', topo: 7, inicio: [21, 52], minimo: 13, varia: 3, trocas: [5, 5], margem: 13.5, folga: 20, margemTroca: 4.5, troca: 4.5, espera: 4, fama: 3 },
+    completa: { nome: 'Sessão extraordinária', topo: 2, inicio: [24, 45], minimo: 20, varia: 4, trocas: [6, 7], troca: 5, espera: 4, volta: 6 }
   };
 
   // Uma comida só é "a pior" se perder nas duas contas: no mesmo peso (p) e na
@@ -69,7 +69,7 @@
     const comeco = chega[0].filter(c => Math.min(c.p, c.q) >= modo.inicio[0] && c.s <= modo.inicio[1] && c.fama >= (modo.fama || 0));
     if (!comeco.length) return null;
     // e, sempre que der, já ser vilã conhecida
-    const vilas = comeco.filter(c => Math.min(c.p, c.q) >= modo.inicio[0] + 4 && !abriram.includes(c.id));
+    const vilas = comeco.filter(c => Math.min(c.p, c.q) >= modo.inicio[0] + 3 && !abriram.includes(c.id));
     if (!vilas.length && exigente) return null;
     const v = [um(rng, vilas.length ? vilas : comeco)];
     for (let i = 1; i <= ultima; i++) {
