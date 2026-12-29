@@ -297,8 +297,8 @@
   const LIC = { 'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/' };
   function licenca(l) {
     if (LIC[l]) return LIC[l];
-    const m = /^CC (BY(?:-SA)?) ([\d.]+)$/.exec(l);
-    return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : '';
+    const m = /^CC (BY(?:-SA)?) ([\d.]+)( BR)?$/.exec(l);
+    return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? 'br/' : ''}` : '';
   }
   function monta() {
     const az = COMIDAS.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));

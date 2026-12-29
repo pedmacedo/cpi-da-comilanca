@@ -2,7 +2,7 @@
 
 Jogo de navegador: em cada rodada, descubra qual comida do cardápio faz mais mal. A que você acerta vira a principal suspeita e volta à mesa contra quatro novas convocadas. Marque a pior do cardápio do dia para encerrar o caso. Oito fatias de erro e tudo acaba em pizza.
 
-São 103 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defesa própria e os números que a condenam ou absolvem. Funciona no PC e no celular, sem instalar nada e sem enviar dados: o placar fica guardado só no aparelho de quem joga.
+São 155 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defesa própria e os números que a condenam ou absolvem. Funciona no PC e no celular, sem instalar nada e sem enviar dados: o placar fica guardado só no aparelho de quem joga.
 
 É um jogo de humor. Não há partido, parlamentar nem marca nele, e não é orientação de saúde.
 
@@ -51,15 +51,17 @@ Limites da conta:
 
 - não mede álcool (por isso não há bebida alcoólica), grau de processamento, aditivos nem frequência de consumo;
 - receita de casa varia, e tabela é média;
-- em refrigerante, mel, rapadura, suco e caldo de cana, todo o carboidrato conta como açúcar livre;
-- no açaí com xarope, o açúcar adicionado é estimado pela diferença para a polpa pura.
+- em refrigerante, mel, rapadura, suco, caldo de cana, gelatina e quindim, todo o carboidrato conta como açúcar livre;
+- no açaí com xarope, no cappuccino, na paçoca e no pé de moleque, o açúcar adicionado é estimado pela diferença para a versão sem açúcar (a polpa pura, o cappuccino sem açúcar e o amendoim);
+- no pudim e na mousse, o açúcar adicionado é estimado em 79% do carboidrato, a proporção que o IBGE dá ao leite condensado;
+- a mousse de maracujá usa os números da mousse de uva, que tem a mesma receita.
 
 ## Fontes dos números
 
 - **TACO**, Tabela Brasileira de Composição de Alimentos, 4ª edição revisada e ampliada. NEPA/Unicamp, 2011.
 - **IBGE**, Pesquisa de Orçamentos Familiares 2008-2009: Tabelas de Composição Nutricional dos Alimentos Consumidos no Brasil, e Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil. Rio de Janeiro, 2011.
-- **TBCA**, Tabela Brasileira de Composição de Alimentos. USP/FoRC. Usada em oito comidas: bolo de cenoura, cachorro-quente, churros, croissant, lasanha, moqueca, pão de queijo e pavê. No cachorro-quente, no croissant e no pavê, o açúcar adicionado é o do IBGE, porque a TBCA não informa.
-- **Porções**: Tabela de Medidas Referidas do IBGE; Medidas Caseiras da Faculdade de Nutrição da UFG (coxinha, quibe grande, pão de queijo grande e lasanha); Anexo V da IN 75/2020 (panetone). São estimativas deste jogo o pastel de feira (100 g), a porção de batata frita (100 g) e o pacotinho de batata chips (40 g).
+- **TBCA**, Tabela Brasileira de Composição de Alimentos. USP/FoRC. Usada em 30 comidas: almôndega, bisteca de porco, bolo de cenoura com chocolate, bolo de fubá, cachorro-quente, canja de galinha, canjica doce, cappuccino, carne moída refogada, churros, croissant, empada de frango, enroladinho de salsicha, escondidinho de carne, esfirra de carne, gelatina, lasanha à bolonhesa, macarrão à bolonhesa, moqueca baiana, mousse de maracujá, pão de queijo, pavê, pipoca salgada, pudim de leite, purê de batata, sonho, suco de uva de caixinha, torta de limão, vitamina de banana e yakisoba. No cachorro-quente, no croissant e no pavê, o açúcar adicionado é o do IBGE, porque a TBCA não informa.
+- **Porções**: Tabela de Medidas Referidas do IBGE; Medidas Caseiras da Faculdade de Nutrição da UFG (coxinha, quibe grande, pão de queijo grande e lasanha); Anexo V da IN 75/2020 (panetone). São estimativas deste jogo o pastel de feira (100 g), as porções de batata frita e de mandioca frita (100 g cada), o pacotinho de batata chips (40 g), a esfirra e o sonho (80 g cada), o prato de yakisoba (250 g), a porção de escondidinho (200 g), o filé de salmão (120 g), a bisteca (100 g), a caixinha de suco (200 ml), a xícara de cappuccino (200 ml) e o algodão-doce (20 g).
 - **Refeição e lanche**: Programa de Alimentação do Trabalhador, Portaria Interministerial 5/1999, com as mudanças posteriores.
 - **Índice**: Fulgoni VL, Keast DR, Drewnowski A. *Development and validation of the nutrient-rich foods index.* The Journal of Nutrition, 2009. https://doi.org/10.3945/jn.108.101360
 
