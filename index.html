@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPI da Comilança</title>
+<meta name="description" content="Jogo de navegador: descubra, rodada a rodada, qual comida do cardápio faz mais mal. Errou demais, acaba em pizza.">
+<link rel="canonical" href="https://pedmacedo.github.io/cpi-da-comilanca/">
+<meta property="og:title" content="CPI da Comilança">
+<meta property="og:description" content="Qual comida do cardápio faz mais mal? Investigue antes que tudo acabe em pizza.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pedmacedo.github.io/cpi-da-comilanca/compartilhar.jpg">
+<meta name="theme-color" content="#2b1a14">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <button class="marca" id="ir-inicio" type="button">CPI da Comilança</button>
+  <div class="placar" id="placar" hidden>
+    <span id="num-rodada"></span>
+    <span class="pizza" id="pizza" role="img"></span>
+  </div>
+</header>
+
+<main id="palco">
+  <section id="inicio" class="tela">
+    <div class="capa">
+      <p class="carimbo-topo">Comissão dos Pratos Indigestos</p>
+      <h1>CPI da<br>Comilança</h1>
+      <p class="chamada">Alguém neste cardápio anda fazendo muito mal. A investigação é sua.</p>
+      <div class="acoes">
+        <button class="botao" id="jogar" type="button">Abrir a sessão</button>
+        <button class="botao claro" id="jogar-longa" type="button">Sessão extraordinária</button>
+      </div>
+      <p class="mini">A extraordinária é mais longa, e a culpada é uma das duas piores do jogo.</p>
+    </div>
+    <div class="regras">
+      <h2>Como funciona</h2>
+      <ol>
+        <li>Em cada rodada, marque a comida que <strong>faz mais mal</strong>. Contam o que ela tem em peso igual e o tamanho da porção.</li>
+        <li>A certa vira a <strong>principal suspeita</strong> e volta à mesa contra quatro novas convocadas.</li>
+        <li>Marcou a <strong>pior do cardápio do dia</strong>? Caso encerrado, você venceu.</li>
+        <li>O começo é fácil. No fim, só sobram as perigosas.</li>
+        <li>Cada erro põe uma fatia na mesa. Insistir na suspeita antiga custa duas. Com oito fatias, <strong>acaba em pizza</strong>.</li>
+        <li>A cada quatro acertos seguidos, o garçom recolhe uma fatia.</li>
+      </ol>
+    </div>
+    <div class="arquivo" id="arquivo"></div>
+    <nav class="rodape">
+      <button type="button" data-abre="d-medida">Como medimos o estrago</button>
+      <button type="button" data-abre="d-creditos">Fotos e fontes</button>
+    </nav>
+    <p class="aviso">É um jogo, não é orientação de saúde. Nenhuma comida sozinha decide como alguém come.</p>
+  </section>
+
+  <section id="mesa" class="tela" hidden>
+    <div class="pergunta">
+      <h2 id="titulo-rodada">Qual faz mais mal?</h2>
+      <p id="soltas"></p>
+    </div>
+    <div class="banco" id="banco"></div>
+    <div class="cartas" id="cartas"></div>
+    <div class="ajudas" id="ajudas">
+      <button type="button" id="delacao"><strong>Delação premiada</strong><span>tira duas inocentes</span></button>
+      <button type="button" id="sigilo"><strong>Quebra de sigilo</strong><span>mostra o que cada uma tem</span></button>
+    </div>
+  </section>
+
+  <section id="fim" class="tela" hidden></section>
+</main>
+
+<aside class="folha" id="folha" hidden aria-live="polite">
+  <div class="folha-dentro">
+    <div class="folha-texto">
+      <p class="manchete" id="manchete"></p>
+      <p class="autos" id="autos"></p>
+      <p class="recado" id="recado"></p>
+    </div>
+    <button class="botao" id="proxima" type="button">Próxima rodada</button>
+  </div>
+</aside>
+
+<dialog id="d-medida" aria-labelledby="t-medida">
+  <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+  <h2 id="t-medida">Como medimos o estrago</h2>
+  <p>"Fazer mal" aqui é gastar muito do limite do dia e devolver pouco. A nota de estrago vai de 0 a 100, e 100 é a pior comida do jogo.</p>
+  <p class="conta"><span class="ruim">calorias, açúcar adicionado, gordura saturada e sal</span><b>menos</b><span class="bom">metade do que alimenta: proteína, fibra, cálcio, ferro, vitaminas A e C, e um ponto para fruta, verdura e castanha</span></p>
+  <p>Cada comida passa por essa conta <strong>duas vezes</strong>, e a nota é a média:</p>
+  <ul>
+    <li><strong>No mesmo peso:</strong> 100 g de cada uma. Mostra quem é mais carregada. Bebida conta em dobro, porque os limites da Anvisa para líquidos são metade dos de comida.</li>
+    <li><strong>Na porção:</strong> uma coxinha, uma fatia, uma lata. Mostra quanto vai mesmo para a mesa. Comida de almoço e jantar tem o dobro de folga, porque uma refeição tem direito a mais do dia do que um lanche.</li>
+  </ul>
+  <p>Numa rodada, a certa é sempre <strong>pior nas duas contas</strong> que todas as outras da mesa. Se uma perde no peso e a outra na porção, elas nem se enfrentam.</p>
+  <h3>Os detalhes</h3>
+  <ul>
+    <li>Tudo entra em porcentagem do valor diário dos rótulos (<span class="nb">IN 75/2020</span> da Anvisa): 2.000 kcal, 50 g de açúcar adicionado, 20 g de gordura saturada, 2.000 mg de sódio, 50 g de proteína, 25 g de fibra, 1.000 mg de cálcio, 14 mg de ferro, 800 µg de vitamina A e 100 mg de vitamina C. Nada conta mais que 100%.</li>
+    <li>As calorias pesam em dobro na média. É por elas que a fritura aparece.</li>
+    <li>A folga da refeição segue o Programa de Alimentação do Trabalhador: 30% a 40% do dia no almoço, 15% a 20% no lanche.</li>
+    <li>Quem devolve mais do que gasta fica com zero.</li>
+  </ul>
+  <h3>O que a conta não vê</h3>
+  <ul>
+    <li>Ela não mede álcool, por isso nenhuma bebida alcoólica foi convocada.</li>
+    <li>Ela também não mede grau de processamento, aditivos nem frequência. Um pastel por mês é uma coisa, um por dia é outra.</li>
+    <li>Receita de casa varia. Os números são de tabelas, não do prato da sua avó.</li>
+    <li>Em refrigerante, mel, rapadura, suco e caldo de cana, todo o carboidrato conta como açúcar.</li>
+  </ul>
+  <h3>De onde vêm os números</h3>
+  <ul>
+    <li>TACO, Tabela Brasileira de Composição de Alimentos, 4ª edição, NEPA/Unicamp, 2011.</li>
+    <li>IBGE, POF 2008-2009: Tabelas de Composição Nutricional dos Alimentos Consumidos no Brasil e Tabela de Medidas Referidas, 2011.</li>
+    <li>TBCA, Tabela Brasileira de Composição de Alimentos, USP/FoRC, só para bolo de cenoura, churros, lasanha e pão de queijo.</li>
+    <li>Porções: medidas do IBGE e da Faculdade de Nutrição da UFG. O peso do pastel de feira, 100 g, é estimativa nossa.</li>
+    <li>A ideia de descontar o que alimenta vem do índice Nutrient Rich Foods: Fulgoni, Keast e Drewnowski, <a href="https://doi.org/10.3945/jn.108.101360" target="_blank" rel="noopener">The Journal of Nutrition, 2009</a>. Os pesos são nossos.</li>
+  </ul>
+  <p>Nas notas, uma colher de chá vale 5 g de açúcar, um sachê vale 1 g de sal e uma colher de sopa de manteiga vale 10 g.</p>
+  <details><summary>Ver a lista inteira (estraga a surpresa)</summary><div id="lista"></div></details>
+</dialog>
+
+<dialog id="d-creditos" aria-labelledby="t-creditos">
+  <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+  <h2 id="t-creditos">Fotos e fontes</h2>
+  <p>As fotos são do Wikimedia Commons. Todas foram recortadas e reduzidas para caber nas cartas, e cada recorte segue a licença da foto original.</p>
+  <ul id="creditos" class="creditos"></ul>
+  <p>Letra dos títulos: Lilita One, de Juan Montoreano, licença SIL Open Font 1.1.</p>
+</dialog>
+
+<dialog id="d-sair" aria-labelledby="t-sair">
+  <h2 id="t-sair">Suspender a sessão?</h2>
+  <p>A investigação de agora se perde, e a culpada comemora.</p>
+  <div class="acoes"><button class="botao" type="button" id="fica">Continuar investigando</button><button class="botao claro" type="button" id="sai">Voltar ao início</button></div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="explica.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>
