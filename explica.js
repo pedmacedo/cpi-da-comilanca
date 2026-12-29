@@ -79,7 +79,20 @@
     return maiuscula(`${C} gasta um pouco mais de tudo e alimenta menos que ${E}.`);
   }
 
-  const api = { explica, baixa, alta };
+  // modo fácil: só o que a certa tem a mais, sem peso nem porção
+  function explicaFacil(c, e) {
+    const C = curto(c), E = curto(e);
+    const vez = i => Math.min(c.dia[i] / Math.max(e.dia[i], 0.01), c.conta[i] / Math.max(e.conta[i], 0.01));
+    const ganho = i => PESO[i] * (c.conta[i] - e.conta[i]);
+    const acha = serve => [0, 1, 2, 3].filter(serve).sort((x, y) => ganho(y) - ganho(x)).slice(0, 2);
+    let v = acha(i => vez(i) >= 1.25 && c.dia[i] - e.dia[i] >= 3);
+    if (!v.length) v = acha(i => c.conta[i] >= e.conta[i] * 1.1 && ganho(i) >= 2 && c.dia[i] >= e.dia[i] - 1).slice(0, 1);
+    if (!v.length && e.conta[4] >= c.conta[4] * 1.3) return maiuscula(`${C} alimenta menos que ${E}.`);
+    if (!v.length) return maiuscula(`no conjunto, ${C} faz mais estrago que ${E}.`);
+    return maiuscula(`${C} tem ${v.every(i => vez(i) >= 3) ? 'muito mais' : 'mais'} ${junta(v.map(i => NOME[i]))} que ${E}.`);
+  }
+
+  const api = { explica, explicaFacil, baixa, alta };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Explica = api;
 })(typeof window !== 'undefined' ? window : globalThis);

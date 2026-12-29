@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const { Partida, REGRAS } = Motor;
-  const { explica, baixa, alta } = Explica;
+  const { explica, explicaFacil, baixa, alta } = Explica;
   const CHAVE = 'cpi-da-comilanca';
   const TOPO = Motor.culpaveis(COMIDAS, Motor.MODOS.normal);
 
@@ -86,6 +86,7 @@
   }
 
   let jogo = null, res = null, modoAtual = 'normal';
+  const facil = () => jogo.plano.modo === 'facil';  // sem peso, porção nem refeição na tela
   let desde = 0;  // evita que um toque duplo marque ou pule sem querer
   const cedo = () => Date.now() - desde < 350;
 
@@ -130,8 +131,8 @@
     b.style.animationDelay = i * 45 + 'ms';
     b.innerHTML = `<img class="foto" src="${foto(c)}" alt="" width="400" height="300">
       <span class="tecla" aria-hidden="true">${i + 1}</span>
-      <span class="texto">${c.almoco ? '<span class="refeicao">Refeição vale ½</span>' : ''}${s ? '<span class="selo">Principal suspeita</span>' : ''}
-      <span class="nome">${esc(c.nome)}</span><span class="porcao">${esc(c.por)}, ${esc(c.qtd)}</span>
+      <span class="texto">${c.almoco && !facil() ? '<span class="refeicao">Refeição vale ½</span>' : ''}${s ? '<span class="selo">Principal suspeita</span>' : ''}
+      <span class="nome">${esc(c.nome)}</span>${facil() ? '' : `<span class="porcao">${esc(c.por)}, ${esc(c.qtd)}</span>`}
       <span class="miolo">${jogo.aberto ? barras(c) : `<span class="fala">${esc(c.fala)}</span>`}</span></span>`;
     b.addEventListener('click', () => toca(c));
     return b;
@@ -148,7 +149,7 @@
     const prorroga = jogo.r >= jogo.plano.rodadas.length;
     $('titulo-rodada').textContent = jogo.r === 0 ? 'Qual faz mais mal?' : prorroga ? 'Última chance' : frase('titulos');
     const n = jogo.soltas;
-    $('soltas').textContent = jogo.r === 0 ? 'Contam o peso e a porção'
+    $('soltas').textContent = jogo.r === 0 ? (facil() ? 'Basta olhar a comida' : 'Contam o peso e a porção')
       : n === 0 ? 'Não há ninguém pior no cardápio'
       : n === 1 ? 'Ainda há 1 pior no cardápio' : `Ainda há ${n} piores no cardápio`;
     const v = jogo.opcoes.map(carta), n0 = jogo.rodada.suspeita ? 1 : 0;
@@ -200,7 +201,8 @@
       b.classList.toggle('errada', errada);
       b.querySelector('.miolo').innerHTML = barras(x, true) + `<span class="nota-s">Estrago <strong>${nota(x)}</strong></span>`;
       if (certa || errada) b.insertAdjacentHTML('beforeend', `<span class="batida${certa ? '' : ' inocente'}">${certa ? 'A pior' : 'Tinha álibi'}</span>`);
-      b.setAttribute('aria-label', `${x.nome}: estrago ${nota(x)}. Na porção, sal ${Math.round(x.dia[0])}%, açúcar ${Math.round(x.dia[1])}%, gordura saturada ${Math.round(x.dia[2])}% e calorias ${Math.round(x.dia[3])}% do dia.${x.almoco ? ' É refeição, e a porção vale metade.' : ''}${certa ? ' Era a pior da mesa.' : ''}`);
+      if (facil()) b.setAttribute('aria-label', `${x.nome}: estrago ${nota(x)}.${certa ? ' Era a pior da mesa.' : ''}`);
+      else b.setAttribute('aria-label', `${x.nome}: estrago ${nota(x)}. Na porção, sal ${Math.round(x.dia[0])}%, açúcar ${Math.round(x.dia[1])}%, gordura saturada ${Math.round(x.dia[2])}% e calorias ${Math.round(x.dia[3])}% do dia.${x.almoco ? ' É refeição, e a porção vale metade.' : ''}${certa ? ' Era a pior da mesa.' : ''}`);
     });
     // resultado
     const f = $('folha');
@@ -210,7 +212,7 @@
       : res.acertou ? frase(res.mudou ? 'novaSuspeita' : 'segue', res.certa)
       : frase(res.insistiu ? 'insistiu' : res.quase ? 'quase' : 'erro', res.certa, res.escolha);
     // no erro, a comparação entre a marcada e a certa; no acerto, a ficha de quem ainda não apareceu
-    if (!res.acertou) $('autos').innerHTML = `<strong>Por quê:</strong> ${esc(explica(res.certa, res.escolha))}`;
+    if (!res.acertou) $('autos').innerHTML = `<strong>Por quê:</strong> ${esc((facil() ? explicaFacil : explica)(res.certa, res.escolha))}`;
     else autos(res.mudou || venceu ? res.certa : res.ordem.find(x => x !== res.certa));
     const r = [];
     if (res.fatias) r.push(`Mais ${plural(res.fatias, 'fatia', 'fatias')} na mesa: ${jogo.fatias} de ${REGRAS.fatias}.`);
@@ -280,7 +282,7 @@
 
   async function divulga() {
     const venceu = jogo.estado === 'venceu';
-    const t = `CPI da Comilança: ${venceu ? `caso encerrado em ${jogo.jogadas} rodadas` : `acabou em pizza na rodada ${jogo.jogadas}`}\n${jogo.trilha.map(x => x === 'v' ? '🟩' : '🍕').join('')}`;
+    const t = `CPI da Comilança${facil() ? ' (modo fácil)' : ''}: ${venceu ? `caso encerrado em ${jogo.jogadas} rodadas` : `acabou em pizza na rodada ${jogo.jogadas}`}\n${jogo.trilha.map(x => x === 'v' ? '🟩' : '🍕').join('')}`;
     const site = document.querySelector('link[rel=canonical]');
     const url = site && new URL(site.href).hostname === location.hostname ? site.href : '';
     const r = $('recado-fim');
@@ -312,6 +314,7 @@
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
   $('jogar').addEventListener('click', () => comeca('normal'));
+  $('jogar-facil').addEventListener('click', () => comeca('facil'));
   $('jogar-longa').addEventListener('click', () => comeca('completa'));
   $('ir-inicio').addEventListener('click', () => {
     const noMeio = jogo && !$('mesa').hidden && jogo.jogadas > 0;

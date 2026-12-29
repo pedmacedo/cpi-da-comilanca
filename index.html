@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://pedmacedo.github.io/cpi-da-comilanca/compartilhar.jpg">
 <meta name="theme-color" content="#2b1a14">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <header class="barra">
@@ -31,9 +31,10 @@
       <p class="chamada">Alguém neste cardápio anda fazendo muito mal. A investigação é sua.</p>
       <div class="acoes">
         <button class="botao" id="jogar" type="button">Abrir a sessão</button>
+        <button class="botao claro" id="jogar-facil" type="button">Modo fácil</button>
         <button class="botao claro" id="jogar-longa" type="button">Sessão extraordinária</button>
       </div>
-      <p class="mini">A extraordinária é mais longa, e a culpada é uma das duas piores do jogo.</p>
+      <p class="mini">No modo fácil, basta olhar a comida, sem pensar em peso, porção ou refeição. A extraordinária é mais longa, e a culpada é uma das duas piores do jogo.</p>
     </div>
     <div class="regras">
       <h2>Como funciona</h2>
@@ -93,6 +94,7 @@
     <li><strong>Na porção:</strong> uma coxinha, uma fatia, uma lata. Mostra quanto vai mesmo para a mesa. Refeição vale metade: 200 g de lasanha contam como 100 g, porque um almoço tem direito a gastar mais do dia do que um lanche.</li>
   </ul>
   <p>Numa rodada, a certa é sempre <strong>pior nas duas contas</strong> que todas as outras da mesa. Se uma perde no peso e a outra na porção, elas nem se enfrentam.</p>
+  <p>No <strong>modo fácil</strong>, a nota é a mesma, mas a diferença é maior, e a certa perde de qualquer jeito que se conte, até no prato inteiro. Ela também já tem fama de pior.</p>
   <h3>Os detalhes</h3>
   <ul>
     <li>Tudo entra em porcentagem do valor diário dos rótulos (<span class="nb">IN 75/2020</span> da Anvisa): 2.000 kcal, 50 g de açúcar adicionado, 20 g de gordura saturada, 2.000 mg de sódio, 50 g de proteína, 25 g de fibra, 1.000 mg de cálcio, 14 mg de ferro, 800 µg de vitamina A e 100 mg de vitamina C. Nada conta mais que 100%.</li>
@@ -133,9 +135,9 @@
   <div class="acoes"><button class="botao" type="button" id="fica">Continuar investigando</button><button class="botao claro" type="button" id="sai">Voltar ao início</button></div>
 </dialog>
 
-<script src="dados.js?v=3"></script>
-<script src="motor.js?v=3"></script>
-<script src="explica.js?v=3"></script>
-<script src="jogo.js?v=3"></script>
+<script src="dados.js?v=4"></script>
+<script src="motor.js?v=4"></script>
+<script src="explica.js?v=4"></script>
+<script src="jogo.js?v=4"></script>
 </body>
 </html>

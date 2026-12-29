@@ -16,6 +16,8 @@ São 103 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defes
 - Há duas ajudas por partida: a **delação premiada** tira duas inocentes, e a **quebra de sigilo** mostra sal, açúcar, gordura e calorias.
 - No PC, as teclas 1 a 5 também marcam as cartas.
 
+O **modo fácil** mostra só a comida, sem peso, porção nem etiqueta de refeição. A nota é a mesma, mas só se enfrentam comidas com diferença grande, em que a certa é pior no mesmo peso, na porção e no prato inteiro, e já tem fama de pior. Essa fama (campo `fama`, de 0 a 4) é o senso comum anotado por nós e não entra em nenhuma nota.
+
 A **sessão normal** sorteia um cardápio e uma culpada entre 12 possíveis: as piores do jogo, menos a carne-seca, que pesa quase só pelo sal e não deixa montar uma escada de suspeitas até ela. A **sessão extraordinária** é mais longa, e a culpada é uma das duas piores do jogo.
 
 ## O que é "fazer mal" aqui

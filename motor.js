@@ -14,15 +14,25 @@
   // troca: distância entre a suspeita nova e a antiga no começo (no fim, vale a margem)
   const MODOS = {
     normal: { nome: 'Sessão normal', topo: 12, inicio: [26, 58], minimo: 13, varia: 4, trocas: [5, 5], troca: 4, espera: 4 },
+    facil: { nome: 'Modo fácil', topo: 9, inicio: [20, 58], minimo: 13, varia: 3, trocas: [5, 5], margem: 15, folga: 22, margemTroca: 6, troca: 6, espera: 4, fama: 3 },
     completa: { nome: 'Sessão extraordinária', topo: 2, inicio: [26, 50], minimo: 20, varia: 4, trocas: [6, 7], troca: 8, espera: 4, volta: 6 }
   };
 
   // Uma comida só é "a pior" se perder nas duas contas: no mesmo peso (p) e na
   // porção (q). E a nota final (s) tem de ficar longe o bastante.
   const pior = (a, b, distancia) => a.s - b.s >= distancia && a.p > b.p && a.q > b.q;
+  // No modo fácil, a certa também perde no prato inteiro (i), não gasta menos que
+  // a outra em tudo e tem fama de pior: basta olhar a comida. A nota é a mesma.
+  const gastaMenos = (a, b) => a.dia.every((v, k) => v <= b.dia[k] + 0.5) && a.dia.some((v, k) => v < b.dia[k] - 3);
+  const piorFacil = (a, b, distancia) => pior(a, b, distancia) && a.i > b.i && a.fama >= b.fama && !gastaMenos(a, b);
+  const inocenteFacil = (a, b, distancia) => piorFacil(a, b, distancia) && a.fama > b.fama;
+  const juiz = modo => (modo === MODOS.facil ? piorFacil : pior);             // suspeita contra suspeita
+  const juizInocente = modo => (modo === MODOS.facil ? inocenteFacil : pior);  // suspeita contra as convocadas
+  const margemDe = modo => modo.margem || REGRAS.margem;
+  const margemTroca = modo => modo.margemTroca || REGRAS.margem;
   // t vai de 0 (primeira rodada) a 1 (última): a disputa só aperta no fim
-  const exige = t => REGRAS.margem + (REGRAS.folga - REGRAS.margem) * (1 - Math.pow(t, 2));
-  const exigeTroca = (t, modo) => REGRAS.margem + (modo.troca - REGRAS.margem) * (1 - t);
+  const exige = (t, modo) => margemDe(modo) + ((modo.folga || REGRAS.folga) - margemDe(modo)) * (1 - Math.pow(t, 2));
+  const exigeTroca = (t, modo) => margemTroca(modo) + (modo.troca - margemTroca(modo)) * (1 - t);
 
   // Sorteio com semente, para poder repetir uma partida nos testes
   function sorteador(semente) {
@@ -48,7 +58,7 @@
   // Primeiro marca, de trás para a frente, quem consegue chegar à culpada; depois
   // sorteia só entre essas, da primeira suspeita em diante.
   function caminho(rng, ordem, culpada, modo, quedas, n, exigente, abriram) {
-    const ultima = quedas.length - 1;
+    const ultima = quedas.length - 1, pior = juiz(modo);
     const d = quedas.map(r => exigeTroca(r / (n - 1), modo));
     const chega = [];
     chega[ultima] = [culpada];
@@ -56,7 +66,7 @@
       chega[i] = ordem.filter(c => c.s >= modo.inicio[0] && chega[i + 1].some(x => pior(x, c, d[i + 1])));
     }
     // a primeira precisa pesar nas duas contas, para ninguém começar na dúvida
-    const comeco = chega[0].filter(c => Math.min(c.p, c.q) >= modo.inicio[0] && c.s <= modo.inicio[1]);
+    const comeco = chega[0].filter(c => Math.min(c.p, c.q) >= modo.inicio[0] && c.s <= modo.inicio[1] && c.fama >= (modo.fama || 0));
     if (!comeco.length) return null;
     // e, sempre que der, já ser vilã conhecida
     const vilas = comeco.filter(c => Math.min(c.p, c.q) >= modo.inicio[0] + 4 && !abriram.includes(c.id));
@@ -75,13 +85,13 @@
   // Uma comida muito pior numa conta só (a carne-seca, pelo sal) fica fora daqui,
   // porque não daria para montar a escada de suspeitas até ela.
   function culpaveis(comidas, modo) {
-    const ordem = comidas.slice().sort((a, b) => b.s - a.s);
+    const ordem = comidas.slice().sort((a, b) => b.s - a.s), pior = juiz(modo);
     const serve = c => {
       let degrau = [c];
       for (let i = 1; i < modo.trocas[0]; i++) {
-        degrau = ordem.filter(y => y.s >= modo.inicio[0] && degrau.some(x => pior(x, y, REGRAS.margem)));
+        degrau = ordem.filter(y => y.s >= modo.inicio[0] && degrau.some(x => pior(x, y, margemTroca(modo))));
       }
-      return degrau.some(y => Math.min(y.p, y.q) >= modo.inicio[0] && y.s <= modo.inicio[1]);
+      return degrau.some(y => Math.min(y.p, y.q) >= modo.inicio[0] && y.s <= modo.inicio[1] && y.fama >= (modo.fama || 0));
     };
     return ordem.filter(serve).slice(0, modo.topo);
   }
@@ -104,7 +114,7 @@
   function planeja(comidas, opc) {
     opc = opc || {};
     const rng = opc.rng || Math.random;
-    const modo = MODOS[opc.modo || 'normal'];
+    const modo = MODOS[opc.modo || 'normal'], pior = juizInocente(modo);
     const ordem = comidas.slice().sort((a, b) => b.s - a.s);
     const evitar = opc.evitar || [];
     let topo = culpaveis(comidas, modo);
@@ -127,7 +137,7 @@
         const cai = quedas.includes(r);
         const antes = k >= 0 ? fila[k] : null;
         if (cai) k++;
-        const certa = fila[k], t = r / (n - 1), d = exige(t);
+        const certa = fila[k], t = r / (n - 1), d = exige(t, modo);
         const quantas = 4 - (cai ? 1 : 0);
         const livres = ordem.filter(c => !usadas.has(c.id) && pior(certa, c, d));
         // na sessão longa, quem já foi liberada há muito tempo pode ser chamada de novo
@@ -152,7 +162,7 @@
       }
       if (falhou) continue;
       const cardapio = ordem.filter(c => usadas.has(c.id));
-      const reserva = embaralha(rng, ordem.filter(c => !usadas.has(c.id) && pior(culpada, c, REGRAS.margem)));
+      const reserva = embaralha(rng, ordem.filter(c => !usadas.has(c.id) && pior(culpada, c, margemDe(modo))));
       return { modo: opc.modo || 'normal', culpada, rodadas, cardapio, reserva, tentativas: tent + 1 };
     }
     throw new Error('não consegui montar a partida');
@@ -229,7 +239,7 @@
     }
     proxima() {
       if (this.estado !== 'revelado') return false;
-      const certa = this.rodada.certa;
+      const certa = this.rodada.certa, modo = MODOS[this.plano.modo], pior = juizInocente(modo);
       this.r++;
       this.fora = [];
       this.aberto = false;
@@ -239,7 +249,7 @@
         const res = this.plano.reserva;
         let quatro = res.splice(0, 4);
         if (quatro.length < 4) {
-          quatro = quatro.concat(embaralha(this.rng, this.plano.cardapio.filter(c => pior(certa, c, REGRAS.margem) && !quatro.includes(c))).slice(0, 4 - quatro.length));
+          quatro = quatro.concat(embaralha(this.rng, this.plano.cardapio.filter(c => pior(certa, c, margemDe(modo)) && !quatro.includes(c))).slice(0, 4 - quatro.length));
         }
         this.rodada = { suspeita: certa, convocadas: quatro, certa, mudou: false };
       }
@@ -248,7 +258,7 @@
     }
   }
 
-  const api = { REGRAS, MODOS, pior, sorteador, embaralha, culpaveis, planeja, Partida };
+  const api = { REGRAS, MODOS, pior, juiz, juizInocente, sorteador, embaralha, culpaveis, planeja, Partida };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Motor = api;
 })(typeof window !== 'undefined' ? window : globalThis);

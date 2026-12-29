@@ -72,6 +72,7 @@ main{max-width:1060px;margin:0 auto;padding:12px 16px calc(24px + env(safe-area-
 .carta .refeicao{position:absolute;left:8px;top:-25px;font-size:12px;font-weight:700;line-height:1;background:var(--mostarda);color:var(--tinta);border-radius:6px;padding:4px 7px;white-space:nowrap}
 .carta.suspeita .texto{position:static}
 .carta.suspeita .refeicao{top:auto;bottom:8px}
+.carta .nome+.miolo{display:block;margin-top:4px}
 .carta .fala{display:block;font-size:13.5px;line-height:1.32}
 .carta .fala::before{content:"“"}.carta .fala::after{content:"”"}
 .banco:not(:empty){margin-bottom:9px}
