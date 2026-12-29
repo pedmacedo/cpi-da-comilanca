@@ -52,9 +52,9 @@ Limites da conta:
 - não mede álcool (por isso não há bebida alcoólica), grau de processamento, aditivos nem frequência de consumo;
 - receita de casa varia, e tabela é média;
 - em refrigerante, mel, rapadura, suco, caldo de cana, gelatina e quindim, todo o carboidrato conta como açúcar livre;
-- no açaí com xarope, no cappuccino, na paçoca e no pé de moleque, o açúcar adicionado é estimado pela diferença para a versão sem açúcar (a polpa pura, o cappuccino sem açúcar e o amendoim);
-- no pudim e na mousse, o açúcar adicionado é estimado em 79% do carboidrato, a proporção que o IBGE dá ao leite condensado;
-- a mousse de maracujá usa os números da mousse de uva, que tem a mesma receita.
+- no açaí com xarope, na paçoca e no pé de moleque, o açúcar adicionado é estimado pela diferença para a versão sem açúcar (a polpa pura e o amendoim);
+- no pudim, o açúcar adicionado é estimado em 79% do carboidrato, a proporção que o IBGE dá ao leite condensado;
+- a mousse de maracujá não está nas tabelas: calorias, proteína, gordura saturada, sódio e açúcar são a média de dois rótulos, e o resto vem da mousse de uva da TBCA.
 
 ## Fontes dos números
 
