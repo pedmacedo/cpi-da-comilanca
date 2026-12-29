@@ -68,6 +68,10 @@ main{max-width:1060px;margin:0 auto;padding:12px 16px calc(24px + env(safe-area-
 .carta .texto{display:block;padding:8px 10px 10px;min-width:0;flex:1}
 .carta .nome{display:block;font-weight:700;line-height:1.2;font-size:15.5px;overflow-wrap:anywhere}
 .carta .porcao{display:block;font-size:13px;color:var(--tinta2);margin:1px 0 4px}
+.carta .texto{position:relative}
+.carta .refeicao{position:absolute;left:8px;top:-25px;font-size:12px;font-weight:700;line-height:1;background:var(--mostarda);color:var(--tinta);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.carta.suspeita .texto{position:static}
+.carta.suspeita .refeicao{top:auto;bottom:8px}
 .carta .fala{display:block;font-size:13.5px;line-height:1.32}
 .carta .fala::before{content:"“"}.carta .fala::after{content:"”"}
 .banco:not(:empty){margin-bottom:9px}

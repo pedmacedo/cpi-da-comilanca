@@ -130,7 +130,7 @@
     b.style.animationDelay = i * 45 + 'ms';
     b.innerHTML = `<img class="foto" src="${foto(c)}" alt="" width="400" height="300">
       <span class="tecla" aria-hidden="true">${i + 1}</span>
-      <span class="texto">${s ? '<span class="selo">Principal suspeita</span>' : ''}
+      <span class="texto">${c.almoco ? '<span class="refeicao">Refeição vale ½</span>' : ''}${s ? '<span class="selo">Principal suspeita</span>' : ''}
       <span class="nome">${esc(c.nome)}</span><span class="porcao">${esc(c.por)}, ${esc(c.qtd)}</span>
       <span class="miolo">${jogo.aberto ? barras(c) : `<span class="fala">${esc(c.fala)}</span>`}</span></span>`;
     b.addEventListener('click', () => toca(c));
@@ -200,7 +200,7 @@
       b.classList.toggle('errada', errada);
       b.querySelector('.miolo').innerHTML = barras(x, true) + `<span class="nota-s">Estrago <strong>${nota(x)}</strong></span>`;
       if (certa || errada) b.insertAdjacentHTML('beforeend', `<span class="batida${certa ? '' : ' inocente'}">${certa ? 'A pior' : 'Tinha álibi'}</span>`);
-      b.setAttribute('aria-label', `${x.nome}: estrago ${nota(x)}. Na porção, sal ${Math.round(x.dia[0])}%, açúcar ${Math.round(x.dia[1])}%, gordura saturada ${Math.round(x.dia[2])}% e calorias ${Math.round(x.dia[3])}% do dia.${certa ? ' Era a pior da mesa.' : ''}`);
+      b.setAttribute('aria-label', `${x.nome}: estrago ${nota(x)}. Na porção, sal ${Math.round(x.dia[0])}%, açúcar ${Math.round(x.dia[1])}%, gordura saturada ${Math.round(x.dia[2])}% e calorias ${Math.round(x.dia[3])}% do dia.${x.almoco ? ' É refeição, e a porção vale metade.' : ''}${certa ? ' Era a pior da mesa.' : ''}`);
     });
     // resultado
     const f = $('folha');

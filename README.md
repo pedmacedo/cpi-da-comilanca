@@ -27,7 +27,7 @@ conta = (2 × calorias + açúcar adicionado + gordura saturada + sódio) / 5
         − metade da média de (proteína, fibra, cálcio, ferro, vitamina A, vitamina C, planta)
 
 1. no mesmo peso: 100 g de cada comida (bebida: 200 ml)
-2. na porção do dia a dia: uma coxinha, uma fatia, uma lata (comida de almoço e jantar: metade da porção)
+2. na porção do dia a dia: uma coxinha, uma fatia, uma lata (refeição vale metade: um almoço pode gastar mais do dia que um lanche)
 
 estrago = média das duas, numa escala em que a pior comida do jogo tem 100
 ```
@@ -38,7 +38,7 @@ Por que assim:
 
 - **Duas contas.** Só pelo peso, uma castanha pareceria pior que um refrigerante. Só pela porção, um prato de almoço pareceria pior que uma coxinha.
 - **Bebida em dobro no peso.** Na mesma IN 75, os limites de "alto em" para líquidos são metade dos limites para sólidos.
-- **Almoço com o dobro de folga.** O Programa de Alimentação do Trabalhador reserva 30% a 40% do dia para o almoço e o jantar, e 15% a 20% para o lanche.
+- **Refeição vale metade.** O Programa de Alimentação do Trabalhador reserva 30% a 40% do dia para o almoço e o jantar, e 15% a 20% para o lanche.
 - **Calorias em dobro.** É por elas que a fritura aparece na conta.
 
 A ideia de descontar o que alimenta vem do índice Nutrient Rich Foods. Os pesos são uma escolha deste jogo, não um índice oficial.

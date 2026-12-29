@@ -52,7 +52,9 @@
     // onde a marcada é mesmo pior, a frase reconhece
     const razao = [0, 1, 2, 3].filter(i => !v.includes(i) && e.dia[i] - c.dia[i] >= 10 && e.dia[i] >= c.dia[i] * 1.3)
       .sort((x, y) => (e.dia[y] - c.dia[y]) - (e.dia[x] - c.dia[x]))[0];
-    const antes = razao === undefined ? '' : `${E} até tem mais ${NOME[razao]}, mas` + (lado === 'cem' ? ', ' : ' ');
+    // refeição que gasta mais no prato inteiro: a frase lembra o desconto
+    const desconto = e.almoco && !c.almoco && lado === 'cem' && razao !== undefined;
+    const antes = desconto ? `no prato, ${E} tem mais ${NOME[razao]}, mas refeição vale metade. ` : razao === undefined ? '' : `${E} até tem mais ${NOME[razao]}, mas` + (lado === 'cem' ? ', ' : ' ');
     let t;
     if (lado === 'dia') {
       const dela = v.map(i => Math.round(e.dia[i]));
@@ -61,9 +63,11 @@
         : `, contra ${junta(dela.map(n => n + '%'))}` + (antes ? '' : ` d${E}`);
     } else {
       const [texto, liga] = compara(c, e, v);
-      t = `no mesmo peso, ${C} tem ${texto}` + (antes ? '' : liga + E);
+      t = `${desconto ? 'No' : 'no'} mesmo peso, ${C} tem ${texto}` + (antes ? '' : liga + E);
     }
-    return maiuscula(antes + t) + '.';
+    // e, se a refeição inteira gasta mais em tudo, o desconto também aparece
+    const inteira = !desconto && e.almoco && !c.almoco && [0, 1, 2, 3].every(i => c.dia[i] <= e.dia[i] + 0.5);
+    return maiuscula(antes + t) + '.' + (inteira ? ' Na porção, refeição vale metade.' : '');
   }
 
   // quando os gastos empatam, quem decide é o que cada uma devolve
