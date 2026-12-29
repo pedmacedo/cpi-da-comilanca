@@ -71,6 +71,21 @@
     return v;
   }
 
+  // Quem pode ser a culpada: as piores do jogo, desde que haja degraus até elas.
+  // Uma comida muito pior numa conta só (a carne-seca, pelo sal) fica fora daqui,
+  // porque não daria para montar a escada de suspeitas até ela.
+  function culpaveis(comidas, modo) {
+    const ordem = comidas.slice().sort((a, b) => b.s - a.s);
+    const serve = c => {
+      let degrau = [c];
+      for (let i = 1; i < modo.trocas[0]; i++) {
+        degrau = ordem.filter(y => y.s >= modo.inicio[0] && degrau.some(x => pior(x, y, REGRAS.margem)));
+      }
+      return degrau.some(y => Math.min(y.p, y.q) >= modo.inicio[0] && y.s <= modo.inicio[1]);
+    };
+    return ordem.filter(serve).slice(0, modo.topo);
+  }
+
   // Em que rodadas a suspeita cai: a primeira, a última e outras no meio, sem
   // deixar a mesma comida sentada por tempo demais
   function trocasDaPartida(rng, n, trocas, espera) {
@@ -92,7 +107,7 @@
     const modo = MODOS[opc.modo || 'normal'];
     const ordem = comidas.slice().sort((a, b) => b.s - a.s);
     const evitar = opc.evitar || [];
-    let topo = ordem.slice(0, modo.topo);
+    let topo = culpaveis(comidas, modo);
     const novas = topo.filter(c => !evitar.includes(c.id));
     if (novas.length) topo = novas;
 
@@ -233,7 +248,7 @@
     }
   }
 
-  const api = { REGRAS, MODOS, pior, sorteador, embaralha, planeja, Partida };
+  const api = { REGRAS, MODOS, pior, sorteador, embaralha, culpaveis, planeja, Partida };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Motor = api;
 })(typeof window !== 'undefined' ? window : globalThis);

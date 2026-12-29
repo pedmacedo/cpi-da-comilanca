@@ -5,7 +5,7 @@
   const { Partida, REGRAS } = Motor;
   const { explica, baixa, alta } = Explica;
   const CHAVE = 'cpi-da-comilanca';
-  const TOPO = COMIDAS.slice().sort((a, b) => b.s - a.s).slice(0, Motor.MODOS.normal.topo);
+  const TOPO = Motor.culpaveis(COMIDAS, Motor.MODOS.normal);
 
   /* ---------- falas da comissão ---------- */
   const FRASES = {

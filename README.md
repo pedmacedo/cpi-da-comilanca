@@ -16,7 +16,7 @@ São 103 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defes
 - Há duas ajudas por partida: a **delação premiada** tira duas inocentes, e a **quebra de sigilo** mostra sal, açúcar, gordura e calorias.
 - No PC, as teclas 1 a 5 também marcam as cartas.
 
-A **sessão normal** sorteia um cardápio e uma culpada entre 12 possíveis. A **sessão extraordinária** é mais longa, e a culpada é uma das duas piores do jogo.
+A **sessão normal** sorteia um cardápio e uma culpada entre 12 possíveis: as piores do jogo, menos a carne-seca, que pesa quase só pelo sal e não deixa montar uma escada de suspeitas até ela. A **sessão extraordinária** é mais longa, e a culpada é uma das duas piores do jogo.
 
 ## O que é "fazer mal" aqui
 
@@ -56,7 +56,7 @@ Limites da conta:
 
 - **TACO**, Tabela Brasileira de Composição de Alimentos, 4ª edição revisada e ampliada. NEPA/Unicamp, 2011.
 - **IBGE**, Pesquisa de Orçamentos Familiares 2008-2009: Tabelas de Composição Nutricional dos Alimentos Consumidos no Brasil, e Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil. Rio de Janeiro, 2011.
-- **TBCA**, Tabela Brasileira de Composição de Alimentos. USP/FoRC. Usada em quatro comidas: bolo de cenoura, churros, lasanha e pão de queijo.
+- **TBCA**, Tabela Brasileira de Composição de Alimentos. USP/FoRC. Usada em oito comidas: bolo de cenoura, cachorro-quente, churros, croissant, lasanha, moqueca, pão de queijo e pavê. No cachorro-quente, no croissant e no pavê, o açúcar adicionado é o do IBGE, porque a TBCA não informa.
 - **Porções**: Tabela de Medidas Referidas do IBGE; Medidas Caseiras da Faculdade de Nutrição da UFG (coxinha, quibe grande, pão de queijo grande e lasanha); Anexo V da IN 75/2020 (panetone). São estimativas deste jogo o pastel de feira (100 g), a porção de batata frita (100 g) e o pacotinho de batata chips (40 g).
 - **Refeição e lanche**: Programa de Alimentação do Trabalhador, Portaria Interministerial 5/1999, com as mudanças posteriores.
 - **Índice**: Fulgoni VL, Keast DR, Drewnowski A. *Development and validation of the nutrient-rich foods index.* The Journal of Nutrition, 2009. https://doi.org/10.3945/jn.108.101360
