@@ -113,7 +113,11 @@ main{max-width:1060px;margin:0 auto;padding:12px 16px calc(24px + env(safe-area-
 .autos strong{color:var(--queijo)}
 .recado{font-size:14px;color:var(--queijo);margin-top:4px}
 .recado:empty{display:none}
-.folha .botao{align-self:stretch}
+.folha-botoes{display:flex;gap:10px;align-items:stretch}
+.folha-botoes .botao{white-space:nowrap;padding-left:13px;padding-right:13px}
+.folha-botoes #proxima{flex:1}
+.botao.vazado{background:transparent;color:#fff3df;border:2px solid #fff3df66;box-shadow:none;font-size:16px}
+.botao.vazado:hover{background:#fff3df1f}
 
 /* fim */
 .final{display:grid;gap:16px;padding:8px 0}
@@ -177,7 +181,9 @@ summary{cursor:pointer;color:var(--tomate2);padding:8px 0;font-weight:600}
   .carta .nome{font-size:17px}
   .ajudas{max-width:560px}
   .folha-dentro{flex-direction:row;align-items:center;justify-content:space-between;gap:26px}
-  .folha .botao{align-self:center;flex:none}
+  .folha-botoes{flex:none}
+  .folha-botoes .botao{padding-left:20px;padding-right:20px}
+  .folha-botoes #proxima{flex:none}
   .manchete{font-size:23px}
   .final{grid-template-columns:1.2fr 1fr;align-items:start}
 }

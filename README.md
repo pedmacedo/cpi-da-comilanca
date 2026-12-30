@@ -2,7 +2,7 @@
 
 Jogo de navegador: em cada rodada, descubra qual comida do cardápio faz mais mal. A que você acerta vira a principal suspeita e volta à mesa contra quatro novas convocadas. Marque a pior do cardápio do dia para encerrar o caso. Oito fatias de erro e tudo acaba em pizza.
 
-São 155 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defesa própria e os números que a condenam ou absolvem. Funciona no PC e no celular, sem instalar nada e sem enviar dados: o placar fica guardado só no aparelho de quem joga.
+São 154 comidas conhecidas no Brasil, cada uma com foto, um depoimento em defesa própria e os números que a condenam ou absolvem. Funciona no PC e no celular, sem instalar nada e sem enviar dados: o placar fica guardado só no aparelho de quem joga.
 
 É um jogo de humor. Não há partido, parlamentar nem marca nas cartas, e não é orientação de saúde.
 

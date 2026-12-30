@@ -91,7 +91,6 @@ Todas vêm do Wikimedia Commons e foram recortadas e reduzidas para 400 × 300. 
 | Mandioca cozida | `mandioca.webp` | [Boiled cassava,.jpg](https://commons.wikimedia.org/wiki/File:Boiled_cassava%2C.jpg) | Nubelbariloe | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Mandioca frita | `mandiocafrita.webp` | [Mandioca frita en restaurante de Argentina.jpg](https://commons.wikimedia.org/wiki/File:Mandioca_frita_en_restaurante_de_Argentina.jpg) | Horacio Cambeiro | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Manga | `manga.webp` | [Mangos - single and halved.jpg](https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg) | Ivar Leidus | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Maniçoba | `manicoba.webp` | [BrunaBrandao Manicoba Belem PA (41014496962).jpg](https://commons.wikimedia.org/wiki/File:BrunaBrandao_Manicoba_Belem_PA_%2841014496962%29.jpg) | Bruna Brandão / MTur Destinos | Domínio público |
 | Mel | `mel.webp` | [Runny hunny.jpg](https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg) | Scott Bauer, USDA ARS | Domínio público |
 | Melancia | `melancia.webp` | [Watermelon slice, May 2024.jpg](https://commons.wikimedia.org/wiki/File:Watermelon_slice%2C_May_2024.jpg) | Ralff Nestor Nacor | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Mexerica | `mexerica.webp` | [Tangerine Tunisian way.jpg](https://commons.wikimedia.org/wiki/File:Tangerine_Tunisian_way.jpg) | IssamBarhoumi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

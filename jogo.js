@@ -225,6 +225,7 @@
     if (!r.length && jogo.r === 0) r.push('O estrago vai de 0 a 100. Toque nas outras cartas para ler os autos.');
     $('recado').textContent = r.join(' ');
     $('proxima').textContent = venceu ? 'Ler o relatório final' : perdeu ? 'Pedir a conta' : 'Próxima rodada';
+    $('menu').hidden = venceu || perdeu;  // o relatório final tem o seu próprio botão
     f.hidden = false;
     document.body.style.paddingBottom = f.offsetHeight + 14 + 'px';
     const alvoCarta = document.querySelector('.carta.certa');
@@ -269,13 +270,14 @@
       <div class="corpo"><h2>${tit}</h2><p>${esc(sub)}</p>
       <ul class="numeros"><li><b>${jogo.jogadas}</b>rodadas</li><li><b>${jogo.acertos}</b>acertos</li><li><b>${jogo.maiorSequencia}</b>seguidos</li><li><b>${jogo.fatias}</b>de 8 fatias</li></ul>
       <p><strong>${esc(c.nome)}, estrago ${nota(c)}.</strong> ${esc(c.nota)}</p>
-      <div class="acoes"><button class="botao" type="button" id="de-novo">Nova sessão</button><button class="botao claro" type="button" id="divulga">Divulgar</button></div>
+      <div class="acoes"><button class="botao" type="button" id="de-novo">Nova sessão</button><button class="botao claro" type="button" id="volta">Menu inicial</button><button class="botao claro" type="button" id="divulga">Divulgar</button></div>
       <p class="recado-fim" id="recado-fim" role="status"></p></div></div>
       <div class="quadro"><h3>As mais graves do cardápio do dia</h3><ol class="ordem">${topo.map((x, i) =>
         `<li><span class="pos">${i + 1}</span><img src="${foto(x)}" alt=""><span>${esc(x.nome)}</span><span class="val">${nota(x)}</span></li>`).join('')}</ol>
       <p class="aviso" style="margin-top:12px;text-align:left">Na próxima sessão, o cardápio e a culpada mudam${modoAtual === 'completa' ? ' se você escolher a sessão normal' : ''}.</p></div></div>`;
     mostra('fim');
     $('de-novo').addEventListener('click', () => comeca(modoAtual));
+    $('volta').addEventListener('click', inicio);
     $('divulga').addEventListener('click', divulga);
     $('de-novo').focus({ preventScroll: true });
   }
@@ -316,10 +318,12 @@
   $('jogar').addEventListener('click', () => comeca('normal'));
   $('jogar-facil').addEventListener('click', () => comeca('facil'));
   $('jogar-longa').addEventListener('click', () => comeca('completa'));
-  $('ir-inicio').addEventListener('click', () => {
+  function sair() {
     const noMeio = jogo && !$('mesa').hidden && jogo.jogadas > 0;
     if (noMeio && $('d-sair').showModal) $('d-sair').showModal(); else inicio();
-  });
+  }
+  $('ir-inicio').addEventListener('click', sair);
+  $('menu').addEventListener('click', sair);
   $('fica').addEventListener('click', () => $('d-sair').close());
   $('sai').addEventListener('click', () => { $('d-sair').close(); inicio(); });
   $('proxima').addEventListener('click', segue);
